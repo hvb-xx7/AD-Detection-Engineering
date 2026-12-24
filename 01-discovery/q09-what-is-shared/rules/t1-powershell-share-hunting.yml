@@ -1,6 +1,6 @@
 title: Share And Sensitive File Hunting In PowerShell
 id: 967cae4e-5e18-41a2-a7ad-fb36d0cf330c
-status: experimental
+status: test
 description: |
   Tier 1. PowerView functions that crawl the domain for shares and interesting files.
   Data: Event 4104 (script block logging).
