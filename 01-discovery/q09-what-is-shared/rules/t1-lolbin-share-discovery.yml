@@ -1,6 +1,6 @@
 title: Network Share Discovery With Net.exe
 id: e566fb5b-1b01-41bd-8571-8ce0923ad9d2
-status: experimental
+status: test
 description: |
   Tier 1. net view used to list machines or the shares on a remote machine.
   Data: Event 4688 with command line, or Sysmon Event 1.

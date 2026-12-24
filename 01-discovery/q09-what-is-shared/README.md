@@ -56,6 +56,6 @@ Find open shares before attackers do. Remove passwords from scripts and GPO pref
 
 | Rule | Tier | Status |
 | --- | --- | --- |
-| t1-lolbin-share-discovery.yml | 1 | Experimental |
+| t1-lolbin-share-discovery.yml | 1 | Tested ([results](../../tests/)) |
 | t1-powershell-share-hunting.yml | 1 | Experimental |
 | t1-share-crawler-tool.yml | 1 | Experimental |
