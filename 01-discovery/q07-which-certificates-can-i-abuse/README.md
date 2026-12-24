@@ -57,6 +57,6 @@ Run a template audit yourself (for example with Locksmith or PSPKIAudit) and fix
 
 | Rule | Tier | Status |
 | --- | --- | --- |
-| t1-certutil-adcs-discovery.yml | 1 | Experimental |
-| t1-adcs-enumeration-tool-cmdline.yml | 1 | Experimental |
-| t2-ldap-certificate-template-query-dc-1644.yml | 2 | Experimental |
+| t1-certutil-adcs-discovery.yml | 1 | Not tested |
+| t1-adcs-enumeration-tool-cmdline.yml | 1 | Checked |
+| t2-ldap-certificate-template-query-dc-1644.yml | 2 | Checked |
