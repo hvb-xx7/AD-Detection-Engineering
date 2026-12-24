@@ -53,6 +53,6 @@ Use selective authentication and SID filtering on external and forest trusts.
 
 | Rule | Tier | Status |
 | --- | --- | --- |
-| t1-lolbin-trust-discovery.yml | 1 | Experimental |
-| t1-powershell-trust-enumeration.yml | 1 | Experimental |
-| t2-ldap-trusteddomain-query-dc-1644.yml | 2 | Experimental |
+| t1-lolbin-trust-discovery.yml | 1 | Tested |
+| t1-powershell-trust-enumeration.yml | 1 | Tested |
+| t2-ldap-trusteddomain-query-dc-1644.yml | 2 | Checked |

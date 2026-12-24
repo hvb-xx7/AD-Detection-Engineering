@@ -1,6 +1,6 @@
 title: Domain And Forest Trust Enumeration In PowerShell
 id: 79b9ea33-2555-46b2-aeb6-d8e88ab440cf
-status: experimental
+status: test
 description: |
   Tier 1. PowerView, AD module and .NET calls that map domain and forest trusts.
   Data: Event 4104 (script block logging).
@@ -26,6 +26,7 @@ detection:
       - 'Get-NetForestDomain'
       - 'Get-ForestDomain'
       - 'GetAllTrustRelationships'
+      - 'ActiveDirectory.Forest]::GetCurrentForest'
       - 'Get-ADTrust'
   condition: selection
 falsepositives:

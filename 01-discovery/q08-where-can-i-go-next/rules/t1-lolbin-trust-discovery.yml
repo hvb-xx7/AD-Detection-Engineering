@@ -1,6 +1,6 @@
 title: Domain Trust Discovery With Built-in Tools
 id: 02a55bdb-4f1d-4ef4-8c11-f293c2ccc41e
-status: experimental
+status: test
 description: |
   Tier 1. Built-in tools listing trusts to other domains and forests.
   Data: Event 4688 with command line, or Sysmon Event 1.
