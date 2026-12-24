@@ -1,0 +1,40 @@
+title: LDAP Connection From An Unusual Process
+id: aa358d9e-2472-4726-bd1e-999e4c471525
+status: test
+description: |
+  Tier 2. A process that is not a normal AD client opened an LDAP or Global Catalog connection to a DC.
+  Implants and custom recon tools talk to LDAP directly. Hunting rule, baseline first.
+  Data: Sysmon Event 3 (network connection).
+references:
+  - https://attack.mitre.org/techniques/T1087/002/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+  - attack.t1087.002
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Initiated: 'true'
+    DestinationPort:
+      - 389
+      - 636
+      - 3268
+      - 3269
+  filter_main_system:
+    Image|endswith:
+      - '\lsass.exe'
+      - '\svchost.exe'
+      - '\mmc.exe'
+      - '\dsac.exe'
+      - '\ServerManager.exe'
+  filter_main_program_files:
+    Image|startswith:
+      - 'C:\Program Files\'
+      - 'C:\Program Files (x86)\'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Admin PowerShell sessions and in-house tools. PowerShell is kept on purpose because attackers use it.
+level: low

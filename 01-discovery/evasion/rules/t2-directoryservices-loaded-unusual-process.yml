@@ -1,6 +1,6 @@
 title: Directory Services Library Loaded By An Unusual Process
 id: 2a03cfd0-17f2-4cfb-9d53-9f2d17a3fec8
-status: experimental
+status: test
 description: |
   Tier 2. .NET recon tools run in memory (for example inside rundll32 or a notepad process) still need the System.DirectoryServices libraries.
   A process that never talks to AD loading them is worth a look. Hunting rule, expect noise until you baseline.
