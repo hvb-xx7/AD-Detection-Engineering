@@ -3,7 +3,7 @@ id: 5e5a32e1-0f50-42f5-add7-510c37f5a5d5
 status: experimental
 description: |
   Tier 2. The same search seen from the domain controller, so it also catches tools running from Linux or a machine you do not monitor.
-  On the DC the matching-rule OIDs are rewritten, so a filter on 1.2.840.113556.1.4.803:=4194304 shows up as &4194304.
+  On the DC the matching-rule OIDs are rewritten, so a filter on 1.2.840.113556.1.4.803:=4194304 shows up as & 4194304, with varying spaces, so the rule uses a regex.
   Data: Directory Service Event 1644 with Field Engineering logging and low thresholds.
 references:
   - https://attack.mitre.org/techniques/T1087/002/
@@ -17,13 +17,13 @@ logsource:
   service: ldap
   definition: 'Requirements: Directory Service log, Event 1644, "15 Field Engineering" set to 5 on domain controllers'
 detection:
-  selection:
+  selection_event:
     EventID: 1644
-    SearchFilter|contains:
-      - 'servicePrincipalName=*'
-      - '&4194304'
-      - '&32)'
-  condition: selection
+  selection_spn:
+    SearchFilter|contains: 'servicePrincipalName=*'
+  selection_flags:
+    SearchFilter|re: '&\s*(4194304|32)\s*\)'
+  condition: selection_event and (selection_spn or selection_flags)
 falsepositives:
   - Monitoring tools that inventory service accounts
 level: medium

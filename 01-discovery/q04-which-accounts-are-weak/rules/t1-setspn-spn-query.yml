@@ -1,6 +1,6 @@
 title: SPN Search With Setspn
 id: 3ff492a0-28b2-4c17-a350-f6ebdc4c7b09
-status: experimental
+status: test
 description: |
   Tier 1. setspn.exe used to search the domain for accounts with a service principal name, the step before Kerberoasting.
   Data: Event 4688 with command line, or Sysmon Event 1.

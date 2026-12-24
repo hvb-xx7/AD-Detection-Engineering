@@ -32,7 +32,7 @@ Service account inventory and AD hygiene tools, admins checking duplicate SPNs.
 
 **Tier 2**
 - [t2-ldap-weak-account-filter-client.yml](rules/t2-ldap-weak-account-filter-client.yml): filter seen on the endpoint (OID form)
-- [t2-ldap-weak-account-filter-dc-1644.yml](rules/t2-ldap-weak-account-filter-dc-1644.yml): filter seen on the DC (rewritten &value form)
+- [t2-ldap-weak-account-filter-dc-1644.yml](rules/t2-ldap-weak-account-filter-dc-1644.yml): filter seen on the DC (rewritten & value form, any spacing)
 
 **Tier 3**
 - Identity sensor LDAP reconnaissance alerts
@@ -58,7 +58,7 @@ Move service accounts to gMSA. Remove SPNs from user accounts that do not need t
 
 | Rule | Tier | Status |
 | --- | --- | --- |
-| t1-setspn-spn-query.yml | 1 | Experimental |
-| t1-powershell-weak-account-enumeration.yml | 1 | Experimental |
-| t2-ldap-weak-account-filter-client.yml | 2 | Experimental |
-| t2-ldap-weak-account-filter-dc-1644.yml | 2 | Experimental |
+| t1-setspn-spn-query.yml | 1 | Tested |
+| t1-powershell-weak-account-enumeration.yml | 1 | Tested |
+| t2-ldap-weak-account-filter-client.yml | 2 | Checked |
+| t2-ldap-weak-account-filter-dc-1644.yml | 2 | Checked |

@@ -1,6 +1,6 @@
 title: Weak Account Enumeration In PowerShell
 id: 086b9912-043d-45a1-bea2-7668112795f3
-status: experimental
+status: test
 description: |
   Tier 1. PowerShell searching for accounts that can be attacked offline: accounts with an SPN,
   accounts without Kerberos pre-authentication, and accounts with no password required.
