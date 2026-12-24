@@ -1,6 +1,6 @@
 # Q04 Which accounts are weak?
 
-The attacker looks for accounts they can attack offline or without a password: accounts with an SPN (Kerberoasting), accounts without Kerberos pre-authentication (AS-REP roasting), accounts with no password required.
+The attacker looks for accounts they can attack offline: accounts with an SPN (Kerberoasting) and accounts without Kerberos pre-authentication (AS-REP roasting).
 
 **ATT&CK:** T1087.002 Domain Account
 
@@ -10,40 +10,27 @@ These accounts give a password without touching any host. Service accounts with 
 
 ## How they ask
 
-| Method | Example | Network |
-| --- | --- | --- |
-| LOLBin | `setspn -Q */*`, `setspn -T corp -Q */*` | LDAP |
-| PowerView | `Get-DomainUser -SPN`, `Get-DomainUser -PreauthNotRequired` | LDAP |
-| AD module | `Get-ADUser -Filter {ServicePrincipalName -like "*"}` | AD Web Services |
-| From Linux | impacket GetUserSPNs.py, GetNPUsers.py | LDAP |
+| Method | Example |
+| --- | --- |
+| LOLBin | `setspn -T corp -Q */*` |
+| PowerView | `Get-DomainUser -SPN`, `Get-DomainUser -PreauthNotRequired` |
 
-LDAP filters behind these: `servicePrincipalName=*` and `userAccountControl:1.2.840.113556.1.4.803:=4194304` (no pre-auth).
+## Detection
+
+**Tier 1**
+- setspn searching for SPNs (4688 or Sysmon 1)
+- PowerView and raw LDAP filters for roastable accounts in PowerShell (4104). In the test data it fired when PowerView was loaded.
 
 ## Normal activity that looks the same
 
-Service account inventory and AD hygiene tools, admins checking duplicate SPNs.
-
-## Detection by tier
-
-**Tier 1**
-- [t1-setspn-spn-query.yml](rules/t1-setspn-spn-query.yml): setspn search
-- [t1-powershell-weak-account-enumeration.yml](rules/t1-powershell-weak-account-enumeration.yml): PowerView and filters in 4104
-- Decoy SPN account read ([deception](../deception/))
-
-**Tier 2**
-- [t2-ldap-weak-account-filter-client.yml](rules/t2-ldap-weak-account-filter-client.yml): filter seen on the endpoint (OID form)
-- [t2-ldap-weak-account-filter-dc-1644.yml](rules/t2-ldap-weak-account-filter-dc-1644.yml): filter seen on the DC (rewritten & value form, any spacing)
-
-**Tier 3**
-- Identity sensor LDAP reconnaissance alerts
+Service account inventory and AD hygiene scripts, admins checking duplicate SPNs.
 
 ## Bypasses
 
-| Bypass | Still caught by |
+| Bypass | Status |
 | --- | --- |
-| Run from Linux | DC 1644 rule, decoy read |
-| Write the filter differently (extra spaces, OR the flags) | DC 1644 normalises part of it; decoys do not depend on the filter |
-| Skip the search and request tickets for known SPNs | No discovery to catch. Moves to credential access (Event 4769). |
+| Run from Linux or a machine you do not monitor | Not covered in this repo yet |
+| Skip the search and request tickets for known SPNs | Moves to credential access (Event 4769), next phase |
 
 ## Hardening
 
@@ -51,14 +38,12 @@ Move service accounts to gMSA. Remove SPNs from user accounts that do not need t
 
 ## Triage
 
-1. Which account ran the query, and from which host or IP?
+1. Which account ran it, and from which host?
 2. Did Kerberos service ticket requests (4769) follow from the same source?
 
 ## Rules
 
-| Rule | Tier | Status |
+| Rule | Tier | Fired on |
 | --- | --- | --- |
-| t1-setspn-spn-query.yml | 1 | Tested |
-| t1-powershell-weak-account-enumeration.yml | 1 | Tested |
-| t2-ldap-weak-account-filter-client.yml | 2 | Checked |
-| t2-ldap-weak-account-filter-dc-1644.yml | 2 | Checked |
+| [t1-setspn-spn-query.yml](rules/t1-setspn-spn-query.yml) | 1 | EVTX-to-MITRE-Attack |
+| [t1-powershell-weak-account-enumeration.yml](rules/t1-powershell-weak-account-enumeration.yml) | 1 | SigmaHQ regression data |
