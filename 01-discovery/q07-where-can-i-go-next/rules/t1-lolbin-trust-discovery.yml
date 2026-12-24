@@ -6,7 +6,6 @@ description: |
   Data: Event 4688 with command line, or Sysmon Event 1.
 references:
   - https://attack.mitre.org/techniques/T1482/
-author: Hichem Belguendouz
 date: 2026-12-24
 tags:
   - attack.discovery
