@@ -3,7 +3,7 @@ id: f4089536-3d40-4c28-bc1d-ba85bdd5a236
 status: test
 description: |
   Tier 1. Someone read the properties of a decoy account, computer or group that no real person or system uses.
-  Works against every tool and every protocol (LDAP, ADWS, Linux tools), because the read happens on the DC.
+  The read is logged on the DC, so it does not depend on the tool or the machine used.
   Data: Event 4662, needs "Audit Directory Service Access" and a SACL (Everyone, Read all properties) on each decoy.
   Replace the GUID below with the objectGUID of your decoys.
 references:
