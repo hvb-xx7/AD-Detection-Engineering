@@ -1,0 +1,36 @@
+title: Directory Services Library Loaded By An Unusual Process
+id: 2a03cfd0-17f2-4cfb-9d53-9f2d17a3fec8
+status: experimental
+description: |
+  Tier 2. .NET recon tools run in memory (for example inside rundll32 or a notepad process) still need the System.DirectoryServices libraries.
+  A process that never talks to AD loading them is worth a look. Hunting rule, expect noise until you baseline.
+  Data: Sysmon Event 7 (image load).
+references:
+  - https://attack.mitre.org/techniques/T1620/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.defense-evasion
+  - attack.t1620
+  - attack.discovery
+logsource:
+  category: image_load
+  product: windows
+detection:
+  selection:
+    ImageLoaded|contains: '\System.DirectoryServices'
+  filter_main_program_files:
+    Image|startswith:
+      - 'C:\Program Files\'
+      - 'C:\Program Files (x86)\'
+  filter_main_admin_tools:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\mmc.exe'
+      - '\dsac.exe'
+      - '\ServerManager.exe'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - In-house .NET tools that query AD
+level: low

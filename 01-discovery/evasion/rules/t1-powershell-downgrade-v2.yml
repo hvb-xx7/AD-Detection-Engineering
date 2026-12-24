@@ -1,0 +1,23 @@
+title: PowerShell Version 2 Engine Started
+id: 1acbac00-d25e-464f-8360-e9e827460e6c
+status: experimental
+description: |
+  Tier 1. PowerShell 2.0 has no script block logging and no AMSI, so attackers start it to make every 4104 rule blind.
+  Data: Windows PowerShell classic log, Event 400.
+references:
+  - https://attack.mitre.org/techniques/T1562/010/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.defense-evasion
+  - attack.t1562.010
+logsource:
+  category: ps_classic_start
+  product: windows
+detection:
+  selection:
+    Data|contains: 'EngineVersion=2.'
+  condition: selection
+falsepositives:
+  - Old scripts that need PowerShell 2.0. Removing the PowerShell 2.0 feature is the real fix.
+level: high
