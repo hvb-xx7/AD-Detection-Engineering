@@ -1,0 +1,31 @@
+title: Share And Sensitive File Hunting In PowerShell
+id: 967cae4e-5e18-41a2-a7ad-fb36d0cf330c
+status: experimental
+description: |
+  Tier 1. PowerView functions that crawl the domain for shares and interesting files.
+  Data: Event 4104 (script block logging).
+references:
+  - https://attack.mitre.org/techniques/T1135/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+  - attack.t1135
+  - attack.t1083
+logsource:
+  category: ps_script
+  product: windows
+  definition: 'Requirements: PowerShell script block logging enabled'
+detection:
+  selection:
+    ScriptBlockText|contains:
+      - 'Invoke-ShareFinder'
+      - 'Find-DomainShare'
+      - 'Find-InterestingDomainShareFile'
+      - 'Invoke-FileFinder'
+      - 'Find-InterestingFile'
+      - 'Get-NetShare'
+  condition: selection
+falsepositives:
+  - Data discovery projects by IT
+level: medium
