@@ -1,0 +1,31 @@
+title: Remote Session Enumeration Over Named Pipes
+id: 7e76b782-ff67-43e4-b0bc-4e66b0263d85
+status: experimental
+description: |
+  Tier 1. Session and logged-on user enumeration uses RPC over the IPC$ share: srvsvc (NetSessionEnum),
+  wkssvc (NetWkstaUserEnum) and winreg (remote registry). One source touching many hosts is the signal.
+  Data: Event 5145, needs "Audit Detailed File Share" on servers. Count per source in your SIEM.
+references:
+  - https://attack.mitre.org/techniques/T1033/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+  - attack.t1033
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5145
+    ShareName|endswith: '\IPC$'
+    RelativeTargetName:
+      - 'srvsvc'
+      - 'wkssvc'
+      - 'winreg'
+  filter_main_computer_accounts:
+    SubjectUserName|endswith: '$'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Explorer browsing shares, monitoring tools. Alert only when one source reaches many hosts.
+level: low
