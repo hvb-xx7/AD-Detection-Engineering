@@ -1,0 +1,35 @@
+title: DC Locator DNS Query From A Non-System Process
+id: 7b2c8316-f7dc-4a8d-8b41-9aaa39333634
+status: experimental
+description: |
+  Tier 2. Windows finds domain controllers through DNS SRV records, and normally only system processes ask for them.
+  A user process asking for these records is often a tool locating the DC by itself.
+  Data: Sysmon Event 22 (DNS query).
+references:
+  - https://attack.mitre.org/techniques/T1018/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+  - attack.t1018
+logsource:
+  category: dns_query
+  product: windows
+detection:
+  selection:
+    QueryName|startswith:
+      - '_ldap._tcp'
+      - '_kerberos._tcp'
+      - '_gc._tcp'
+  filter_main_system:
+    Image|endswith:
+      - '\svchost.exe'
+      - '\lsass.exe'
+  filter_optional_program_files:
+    Image|startswith:
+      - 'C:\Program Files\'
+      - 'C:\Program Files (x86)\'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Management agents installed outside Program Files
+level: low
