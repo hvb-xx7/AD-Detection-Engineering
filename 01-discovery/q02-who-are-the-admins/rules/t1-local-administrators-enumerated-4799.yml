@@ -7,7 +7,6 @@ description: |
   Data: Event 4799, needs "Audit Security Group Management" (Success).
 references:
   - https://attack.mitre.org/techniques/T1069/001/
-author: Hichem Belguendouz
 date: 2026-12-24
 tags:
   - attack.discovery
