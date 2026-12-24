@@ -1,58 +1,44 @@
 # Q05 What can I control?
 
-The attacker reads permissions on users, groups, computers and GPOs to find objects their account can change.
+The attacker reads permissions on users, groups, computers and GPOs to find objects their account can change. BloodHound turns these permissions into attack paths.
 
-**ATT&CK:** T1069.002 Domain Groups, T1615 Group Policy Discovery
+**ATT&CK:** T1069.002 Domain Groups, T1087.002 Domain Account
 
 ## Why they ask
 
-A "GenericAll" or "WriteDacl" on the wrong object is a path to Domain Admin without any exploit. BloodHound turns these permissions into attack paths.
+A "GenericAll" or "WriteDacl" on the wrong object is a path to Domain Admin without any exploit.
 
 ## How they ask
 
-| Method | Example | Network |
-| --- | --- | --- |
-| PowerView | `Find-InterestingDomainAcl -ResolveGUIDs`, `Get-DomainObjectAcl` | LDAP (reads nTSecurityDescriptor) |
-| Collector | `SharpHound.exe -c All` | LDAP, SMB, RPC |
-| LOLBin | `dsacls "CN=..."`, `gpresult /r` | LDAP |
-| From Linux | bloodhound-python, dacledit | LDAP |
+| Method | Example |
+| --- | --- |
+| Collector | `SharpHound.exe -c All`, `Invoke-BloodHound` |
+| PowerView | `Find-InterestingDomainAcl`, `Get-DomainObjectAcl` |
+
+## Detection
+
+**Tier 1**
+- BloodHound collector command line (4688 or Sysmon 1)
+- Decoy objects read ([deception](../deception/)). A collector reads every object, so it hits decoys.
 
 ## Normal activity that looks the same
 
-AD permission audits, backup of AD, identity management tools.
-
-## Detection by tier
-
-**Tier 1**
-- [t1-powershell-acl-gpo-enumeration.yml](rules/t1-powershell-acl-gpo-enumeration.yml): PowerView ACL and GPO functions
-- [t1-bloodhound-collector-cmdline.yml](rules/t1-bloodhound-collector-cmdline.yml): collector command line
-- Decoy objects read ([deception](../deception/)). Collectors read every object, so they hit decoys early.
-
-**Tier 2**
-- [t2-bloodhound-output-file.yml](rules/t2-bloodhound-output-file.yml): collector output files
-
-**Tier 3**
-- Identity sensor LDAP reconnaissance alerts. EDR alerts for known collectors.
+Your own team running BloodHound for an AD review.
 
 ## Bypasses
 
-| Bypass | Still caught by |
+| Bypass | Status |
 | --- | --- |
-| Renamed collector | Output file rule, decoys |
-| Collector in memory | Sysmon 7 ([evasion](../evasion/)), decoys |
-| Collector over AD Web Services | Sysmon 3 to 9389 ([evasion](../evasion/)), decoys |
-| Output file renamed with a flag | Decoys, identity sensor |
-| Run from Linux | Decoys, identity sensor |
+| Renamed collector or different arguments | Decoys ([deception](../deception/)) |
+| Collector running in memory | In-memory rule ([evasion](../evasion/)), decoys |
 
 ## Triage
 
 1. Is this a known AD review by your team? Check the change calendar.
-2. Was the output file copied or uploaded after creation?
+2. Was a zip file created and copied off the host after the run?
 
 ## Rules
 
-| Rule | Tier | Status |
+| Rule | Tier | Fired on |
 | --- | --- | --- |
-| t1-powershell-acl-gpo-enumeration.yml | 1 | Checked |
-| t1-bloodhound-collector-cmdline.yml | 1 | Tested |
-| t2-bloodhound-output-file.yml | 2 | Checked |
+| [t1-bloodhound-collector-cmdline.yml](rules/t1-bloodhound-collector-cmdline.yml) | 1 | SigmaHQ regression data |
