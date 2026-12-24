@@ -35,7 +35,7 @@ Rules are written once in Sigma and work in any SIEM after conversion.
 ```
 01-discovery/        9 attacker questions, plus evasion and deception
 telemetry/           what to collect for each tier, and the gaps
-tests/               rules run against public attack recordings, with results
+tests/               every rule run against public attack recordings, with results
 templates/           page and rule templates
 tools/               rule checks used by CI
 ```
@@ -59,13 +59,17 @@ Later phases (credential access, privilege escalation, lateral movement, persist
 
 ## Tested against public attack data
 
-I ran every rule against about 53,000 events of recorded attacks (EVTX-ATTACK-SAMPLES and OTRF Security-Datasets).
+Before calling a rule tested, I searched EVTX-ATTACK-SAMPLES, EVTX-to-MITRE-Attack, the Hayabusa samples, SigmaHQ regression data, all OTRF Windows datasets and published research (Huntress, FalconForce, MDSec, SigmaHQ, Splunk, Elastic). The rules ran against more than 790,000 events.
 
-- **9 rules fired on the real attacks** and are marked `test`.
-- **The tests found gaps**, so I added 4 rules (DC-side 4661, samr and svcctl pipes, LDAP from unusual processes) and fixed one noisy rule.
-- **28 rules have no public recording yet** and stay `experimental`.
+| Label | Meaning | Rules |
+| --- | --- | --- |
+| Tested | Fired on a real attack recording, checked by hand | 21 |
+| Checked | No recording found, logic and fields match published detections or real events | 15 |
+| Not tested | Nothing found anywhere | 1 |
 
-Full results, and how to run the test yourself: [tests/](tests/)
+The tests found noise and gaps. I filtered the noise, added 4 rules and fixed 5 others.
+
+Full results, sources, and how to run the test yourself: [tests/](tests/)
 
 ## Using a rule
 
