@@ -1,0 +1,29 @@
+title: BloodHound Collector Output File Created
+id: f984cc8b-0dc6-4e8b-80a6-551f4c3f2269
+status: experimental
+description: |
+  Tier 2. The collector writes its results to a zip and JSON files with fixed names. This still works when the binary is renamed.
+  Data: Sysmon Event 11 (file create).
+references:
+  - https://attack.mitre.org/software/S0521/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+  - attack.t1069.002
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|endswith:
+      - '_BloodHound.zip'
+      - '_computers.json'
+      - '_users.json'
+      - '_groups.json'
+      - '_domains.json'
+      - '_gpos.json'
+  condition: selection
+falsepositives:
+  - Your own team running BloodHound for an AD review
+level: high
