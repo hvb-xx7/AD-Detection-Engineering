@@ -1,0 +1,28 @@
+title: LDAP Search For Roastable Accounts From An Endpoint
+id: 71c9d64b-25d7-4161-969e-82dd41b95f05
+status: experimental
+description: |
+  Tier 2. LDAP filters that find accounts with an SPN, without pre-authentication or with no password required.
+  Data: Microsoft-Windows-LDAP-Client Event 30.
+references:
+  - https://attack.mitre.org/techniques/T1087/002/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+  - attack.t1087.002
+logsource:
+  product: windows
+  service: ldap
+  definition: 'Requirements: Microsoft-Windows-LDAP-Client/Debug ETW logging'
+detection:
+  selection:
+    EventID: 30
+    SearchFilter|contains:
+      - 'servicePrincipalName=*'
+      - '1.2.840.113556.1.4.803:=4194304'
+      - '1.2.840.113556.1.4.803:=32)'
+  condition: selection
+falsepositives:
+  - Monitoring tools that inventory service accounts
+level: medium

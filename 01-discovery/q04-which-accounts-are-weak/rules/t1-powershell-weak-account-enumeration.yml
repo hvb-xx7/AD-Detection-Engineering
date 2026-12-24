@@ -1,0 +1,32 @@
+title: Weak Account Enumeration In PowerShell
+id: 086b9912-043d-45a1-bea2-7668112795f3
+status: experimental
+description: |
+  Tier 1. PowerShell searching for accounts that can be attacked offline: accounts with an SPN,
+  accounts without Kerberos pre-authentication, and accounts with no password required.
+  Data: Event 4104 (script block logging).
+references:
+  - https://attack.mitre.org/techniques/T1087/002/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+  - attack.t1087.002
+logsource:
+  category: ps_script
+  product: windows
+  definition: 'Requirements: PowerShell script block logging enabled'
+detection:
+  selection:
+    ScriptBlockText|contains:
+      - 'Get-DomainUser -SPN'
+      - 'Get-NetUser -SPN'
+      - '-PreauthNotRequired'
+      - 'servicePrincipalName=*'
+      - '1.2.840.113556.1.4.803:=4194304'
+      - '1.2.840.113556.1.4.803:=32)'
+      - 'DONT_REQ_PREAUTH'
+  condition: selection
+falsepositives:
+  - AD hygiene and audit scripts
+level: medium
