@@ -1,0 +1,29 @@
+title: Remote SAM Access Over The Samr Named Pipe By A User
+id: 3d83dd98-e751-4c8b-86da-5c39656b06fb
+status: test
+description: |
+  Tier 1. A user account opened the samr pipe on a DC or server. Remote user and group enumeration (net user /domain,
+  net group /domain, impacket, Empire) goes through this pipe. Computer accounts do it all the time, users rarely.
+  Data: Event 5145, needs "Audit Detailed File Share" on DCs and servers.
+references:
+  - https://attack.mitre.org/techniques/T1087/002/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+  - attack.t1087.002
+  - attack.t1069.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5145
+    ShareName|endswith: '\IPC$'
+    RelativeTargetName: 'samr'
+  filter_main_computer_accounts:
+    SubjectUserName|endswith: '$'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Admin tools that manage users remotely. Count per source and alert on new sources.
+level: low

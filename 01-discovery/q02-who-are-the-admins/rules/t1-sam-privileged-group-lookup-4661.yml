@@ -1,0 +1,32 @@
+title: Privileged Group Opened Through SAM On A Domain Controller
+id: 6cf0f078-3450-4192-af6c-c61a3df72d9b
+status: test
+description: |
+  Tier 1. A user opened a privileged group (Domain Admins, Schema Admins, Enterprise Admins) through the SAM interface on a DC.
+  This is what net group "Domain Admins" /domain looks like on the DC side, from any client, Linux tools included.
+  Data: Event 4661 on domain controllers with Object Server "Security Account Manager". Check that your DC audit policy produces it.
+references:
+  - https://attack.mitre.org/techniques/T1069/002/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+  - attack.t1069.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4661
+    ObjectServer: 'Security Account Manager'
+    ObjectType: 'SAM_GROUP'
+    ObjectName|endswith:
+      - '-512'
+      - '-518'
+      - '-519'
+  filter_main_computer_accounts:
+    SubjectUserName|endswith: '$'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Admins and identity tools checking group membership
+level: medium

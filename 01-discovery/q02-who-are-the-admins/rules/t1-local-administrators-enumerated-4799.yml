@@ -1,6 +1,6 @@
 title: Local Administrators Group Membership Enumerated
 id: 94d9525d-1936-4379-8092-d589981d6042
-status: experimental
+status: test
 description: |
   Tier 1. Someone read the members of the local Administrators group (SID S-1-5-32-544).
   Tools that hunt for local admin access do this on many hosts in a short time.
@@ -21,7 +21,9 @@ detection:
     TargetSid: 'S-1-5-32-544'
   filter_main_vss:
     CallerProcessName|endswith: '\VSSVC.exe'
+  filter_optional_azure_agent:
+    CallerProcessName|contains: '\WindowsAzure\'
   condition: selection and not 1 of filter_*
 falsepositives:
-  - Backup, inventory and management agents. Baseline CallerProcessName for 7 days and add them as filters.
+  - Backup, inventory and management agents. The Azure guest agent (WaAppAgent.exe) did this in the OTRF test data. Baseline CallerProcessName for 7 days and add them as filters.
 level: low

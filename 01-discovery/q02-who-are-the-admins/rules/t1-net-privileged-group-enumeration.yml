@@ -1,6 +1,6 @@
 title: Privileged Group Enumeration With Net.exe
 id: e1e84dd0-af5a-497e-8fcd-fe3ab8dfe753
-status: experimental
+status: test
 description: |
   Tier 1. Listing the members of privileged groups with net.exe, for example net group "Domain Admins" /domain.
   Data: Event 4688 with command line, or Sysmon Event 1.

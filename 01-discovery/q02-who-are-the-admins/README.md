@@ -28,6 +28,8 @@ Admin reporting scripts, identity management tools, audit tools, management agen
 - [t1-net-privileged-group-enumeration.yml](rules/t1-net-privileged-group-enumeration.yml): net.exe listing privileged groups
 - [t1-powershell-privileged-group-enumeration.yml](rules/t1-powershell-privileged-group-enumeration.yml): PowerView and AD module in 4104
 - [t1-local-administrators-enumerated-4799.yml](rules/t1-local-administrators-enumerated-4799.yml): local Administrators group read
+- [t1-sam-privileged-group-lookup-4661.yml](rules/t1-sam-privileged-group-lookup-4661.yml): Domain Admins opened through SAM, seen on the DC. Works for any client, Linux included.
+- [t1-samr-pipe-access-5145.yml](rules/t1-samr-pipe-access-5145.yml): a user opening the samr pipe on a DC or server
 - Decoy admin account read ([deception](../deception/))
 
 **Tier 2**
@@ -42,7 +44,7 @@ Admin reporting scripts, identity management tools, audit tools, management agen
 | --- | --- |
 | AD module over AD Web Services, no LDAP from the client | 4104, Sysmon 3 to port 9389 ([evasion](../evasion/)) |
 | PowerShell 2.0 to avoid 4104 | Downgrade rules ([evasion](../evasion/)) |
-| Run from Linux | Decoy read (4662), identity sensor |
+| Run from Linux | 4661 and samr rules on the DC, decoy read (4662), identity sensor |
 | Query the group by SID instead of by name | LDAP rules still see adminCount or the group DN; decoys |
 
 ## Hardening
@@ -59,7 +61,9 @@ Limit who can query SAM remotely with the GPO "Network access: Restrict clients 
 
 | Rule | Tier | Status |
 | --- | --- | --- |
-| t1-net-privileged-group-enumeration.yml | 1 | Experimental |
+| t1-net-privileged-group-enumeration.yml | 1 | Tested ([results](../../tests/)) |
 | t1-powershell-privileged-group-enumeration.yml | 1 | Experimental |
-| t1-local-administrators-enumerated-4799.yml | 1 | Experimental |
+| t1-local-administrators-enumerated-4799.yml | 1 | Tested ([results](../../tests/)) |
+| t1-sam-privileged-group-lookup-4661.yml | 1 | Tested ([results](../../tests/)) |
+| t1-samr-pipe-access-5145.yml | 1 | Tested ([results](../../tests/)) |
 | t2-ldap-privileged-query-client.yml | 2 | Experimental |
