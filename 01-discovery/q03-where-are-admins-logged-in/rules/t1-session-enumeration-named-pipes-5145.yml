@@ -1,6 +1,6 @@
 title: Remote Session Enumeration Over Named Pipes
 id: 7e76b782-ff67-43e4-b0bc-4e66b0263d85
-status: experimental
+status: test
 description: |
   Tier 1. Session and logged-on user enumeration uses RPC over the IPC$ share: srvsvc (NetSessionEnum),
   wkssvc (NetWkstaUserEnum) and winreg (remote registry). One source touching many hosts is the signal.

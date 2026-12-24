@@ -25,6 +25,7 @@ Explorer listing shares, monitoring tools, helpdesk checking sessions on termina
 
 **Tier 1**
 - [t1-session-enumeration-named-pipes-5145.yml](rules/t1-session-enumeration-named-pipes-5145.yml): srvsvc, wkssvc, winreg access over IPC$. Count per source.
+- [t1-local-admin-check-svcctl-5145.yml](rules/t1-local-admin-check-svcctl-5145.yml): svcctl pipe opened by a user, the trace of local admin hunting
 - [t1-lolbin-session-query.yml](rules/t1-lolbin-session-query.yml): quser, qwinsta, net session
 - [t1-powershell-user-hunting.yml](rules/t1-powershell-user-hunting.yml): PowerView hunting functions
 
@@ -41,6 +42,7 @@ Explorer listing shares, monitoring tools, helpdesk checking sessions on termina
 | Slow scan, a few hosts per hour | 5145 counted over 24 hours instead of 10 minutes |
 | Run from Linux | 5145 on the targets, identity sensor |
 | Use only winreg instead of srvsvc | Included in the 5145 rule |
+| Local admin hunting without session queries | svcctl rule |
 
 ## Hardening
 
@@ -55,6 +57,7 @@ Newer Windows versions restrict NetSessionEnum for normal users. Test it on your
 
 | Rule | Tier | Status |
 | --- | --- | --- |
-| t1-session-enumeration-named-pipes-5145.yml | 1 | Experimental |
+| t1-session-enumeration-named-pipes-5145.yml | 1 | Tested ([results](../../tests/)) |
+| t1-local-admin-check-svcctl-5145.yml | 1 | Tested ([results](../../tests/)) |
 | t1-lolbin-session-query.yml | 1 | Experimental |
 | t1-powershell-user-hunting.yml | 1 | Experimental |

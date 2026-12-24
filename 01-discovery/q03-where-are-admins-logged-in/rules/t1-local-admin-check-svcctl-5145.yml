@@ -1,0 +1,28 @@
+title: Service Control Manager Pipe Opened By A User
+id: c2f7bb53-3ee6-4194-91fd-3d6143b96bb5
+status: test
+description: |
+  Tier 1. Local admin hunting (Find-LocalAdminAccess and similar) tries to open the Service Control Manager on each host
+  through the svcctl pipe. Success means the user is local admin there. The same pipe is used by PsExec-style lateral movement.
+  Data: Event 5145, needs "Audit Detailed File Share". Count distinct hosts per source.
+references:
+  - https://attack.mitre.org/techniques/T1069/001/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+  - attack.t1069.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5145
+    ShareName|endswith: '\IPC$'
+    RelativeTargetName: 'svcctl'
+  filter_main_computer_accounts:
+    SubjectUserName|endswith: '$'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Admins managing services remotely, software deployment tools
+level: low
