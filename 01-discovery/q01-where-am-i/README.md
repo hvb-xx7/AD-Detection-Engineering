@@ -50,5 +50,5 @@ Helpdesk and admins use nltest when a machine has trust or logon problems. Windo
 
 | Rule | Tier | Status |
 | --- | --- | --- |
-| t1-lolbin-dc-locator-discovery.yml | 1 | Experimental |
-| t2-dns-dc-locator-query-by-user-process.yml | 2 | Experimental |
+| t1-lolbin-dc-locator-discovery.yml | 1 | Tested |
+| t2-dns-dc-locator-query-by-user-process.yml | 2 | Tested |

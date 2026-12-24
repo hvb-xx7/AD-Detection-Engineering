@@ -1,6 +1,6 @@
 title: Domain Controller Discovery With Built-in Tools
 id: 604b428a-57c8-4b2c-9464-fc046ffe6001
-status: experimental
+status: test
 description: |
   Tier 1. Built-in tools used to find the domain controllers, usually the first thing done after landing on a host.
   Data: Event 4688 with command line, or Sysmon Event 1.

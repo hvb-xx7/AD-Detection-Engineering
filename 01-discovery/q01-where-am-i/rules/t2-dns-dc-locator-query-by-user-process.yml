@@ -1,6 +1,6 @@
 title: DC Locator DNS Query From A Non-System Process
 id: 7b2c8316-f7dc-4a8d-8b41-9aaa39333634
-status: experimental
+status: test
 description: |
   Tier 2. Windows finds domain controllers through DNS SRV records, and normally only system processes ask for them.
   A user process asking for these records is often a tool locating the DC by itself.
