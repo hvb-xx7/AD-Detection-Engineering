@@ -8,7 +8,6 @@ description: |
   Replace the GUID below with the objectGUID of your decoys.
 references:
   - https://attack.mitre.org/techniques/T1087/002/
-author: Hichem Belguendouz
 date: 2026-12-24
 tags:
   - attack.discovery
