@@ -1,0 +1,35 @@
+title: Privileged Group Enumeration In PowerShell
+id: 01811331-31f7-4202-b627-6402a721989d
+status: experimental
+description: |
+  Tier 1. PowerShell code that lists privileged group members or accounts protected by AdminSDHolder.
+  Covers PowerView function names and the AD module.
+  Data: Event 4104 (script block logging).
+references:
+  - https://attack.mitre.org/techniques/T1069/002/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+  - attack.t1069.002
+  - attack.t1087.002
+logsource:
+  category: ps_script
+  product: windows
+  definition: 'Requirements: PowerShell script block logging enabled'
+detection:
+  selection_powerview:
+    ScriptBlockText|contains:
+      - 'Get-DomainGroupMember'
+      - 'Get-NetGroupMember'
+      - 'Get-NetLocalGroupMember'
+      - 'Get-DomainForeignGroupMember'
+      - 'admincount=1'
+  selection_admodule:
+    ScriptBlockText|contains|all:
+      - 'Get-ADGroupMember'
+      - 'Admins'
+  condition: 1 of selection_*
+falsepositives:
+  - Admin reporting scripts that use the AD module
+level: medium
