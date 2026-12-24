@@ -1,6 +1,6 @@
 title: Delegation, LAPS, gMSA And SQL Server Enumeration In PowerShell
 id: 1301b852-f904-4128-ad77-fe639cd61f3a
-status: experimental
+status: test
 description: |
   Tier 1. PowerShell looking for machines worth attacking: delegation settings, readable LAPS and gMSA passwords, SQL servers.
   Data: Event 4104 (script block logging).
@@ -22,6 +22,9 @@ detection:
       - 'Get-DomainComputer -Unconstrained'
       - 'Get-NetComputer -Unconstrained'
       - '-TrustedToAuth'
+      - '1.2.840.113556.1.4.803:=524288'
+      - '1.2.840.113556.1.4.803:=16777216'
+      - 'TrustedForDelegation'
       - 'msDS-AllowedToDelegateTo'
       - 'msDS-AllowedToActOnBehalfOfOtherIdentity'
       - 'ms-Mcs-AdmPwd'

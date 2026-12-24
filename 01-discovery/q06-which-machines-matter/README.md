@@ -55,5 +55,5 @@ Remove unconstrained delegation outside DCs. Review who can read LAPS passwords 
 
 | Rule | Tier | Status |
 | --- | --- | --- |
-| t1-powershell-delegation-laps-gmsa-enumeration.yml | 1 | Experimental |
-| t2-ldap-delegation-filter-dc-1644.yml | 2 | Experimental |
+| t1-powershell-delegation-laps-gmsa-enumeration.yml | 1 | Tested |
+| t2-ldap-delegation-filter-dc-1644.yml | 2 | Checked |
