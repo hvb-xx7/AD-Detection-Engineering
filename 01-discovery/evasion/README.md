@@ -1,30 +1,26 @@
 # Evasion
 
-A careful attacker knows the common rules and works around them. These rules watch the tricks themselves, so one rule covers every question.
+A careful attacker knows the common rules and works around them. These rules watch the tricks themselves, so one rule covers many questions.
 
 | Trick | What it breaks | Rule | Tier |
 | --- | --- | --- | --- |
-| Start PowerShell 2.0 | No 4104, no AMSI: every PowerShell rule goes blind | [t1-powershell-downgrade-v2.yml](rules/t1-powershell-downgrade-v2.yml), [t1-powershell-version2-cmdline.yml](rules/t1-powershell-version2-cmdline.yml) | 1 |
-| Rename a LOLBin | Rules that match on the file name | [t2-renamed-recon-lolbin.yml](rules/t2-renamed-recon-lolbin.yml) | 2 |
-| Query AD over AD Web Services (9389) | LDAP client logs see nothing | [t2-adws-connection-unusual-process.yml](rules/t2-adws-connection-unusual-process.yml) | 2 |
-| Run a .NET tool in memory | No file, no command line | [t2-directoryservices-loaded-unusual-process.yml](rules/t2-directoryservices-loaded-unusual-process.yml) | 2 |
-| Implant or custom tool talking LDAP directly | No PowerShell, no LOLBin | [t2-ldap-connection-unusual-process.yml](rules/t2-ldap-connection-unusual-process.yml) | 2 |
-| Run tools from Linux or an unmanaged machine | Every endpoint rule | Decoys ([deception](../deception/)), DC 1644, identity sensor | 1, 2, 3 |
-| Change the LDAP filter syntax | String matching on filters | Decoys, DC 1644 (partly normalised) | 1, 2 |
-| Go slow | Rules that count in short windows | Same rules, counted over 24 hours | |
+| Start PowerShell 2.0 | No 4104 and no AMSI, every PowerShell rule goes blind | t1-powershell-downgrade-v2.yml | 1 |
+| Run a .NET tool in memory | No file, no command line | t2-directoryservices-loaded-unusual-process.yml | 2 |
+| Implant or custom tool talking LDAP directly | No PowerShell, no LOLBin | t2-ldap-connection-unusual-process.yml | 2 |
 
-## Gaps I know about
+In the test data the in-memory rule caught Covenant (`GruntHTTP.exe`), Rubeus, SharpView and a generic payload. The LDAP rule caught Covenant, PurpleSharp, SharpView and PowerShell recon.
 
-- An attacker with a valid account on an unmanaged machine, moving slowly, is only seen by decoys and the identity sensor.
-- AMSI bypass followed by PowerShell 5 still writes 4104 for most code, but obfuscated code can hide function names. Decoys do not care about obfuscation.
+## Noise found in the test data and filtered
+
+- In-memory rule: WmiPrvSE, wsmprovhost (PowerShell remoting host), mscorsvw (.NET compiler)
+- LDAP rule: AD Web Services, DFSR, ADFS, dsregcmd, task hosts, IIS
+
+PowerShell is kept in the LDAP rule on purpose. Baseline both rules for 7 days before alerting.
 
 ## Rules
 
-| Rule | Tier | Status |
+| Rule | Tier | Fired on |
 | --- | --- | --- |
-| t1-powershell-downgrade-v2.yml | 1 | Tested |
-| t1-powershell-version2-cmdline.yml | 1 | Checked |
-| t2-renamed-recon-lolbin.yml | 2 | Checked |
-| t2-adws-connection-unusual-process.yml | 2 | Checked |
-| t2-directoryservices-loaded-unusual-process.yml | 2 | Tested |
-| t2-ldap-connection-unusual-process.yml | 2 | Tested |
+| [t1-powershell-downgrade-v2.yml](rules/t1-powershell-downgrade-v2.yml) | 1 | Hayabusa samples |
+| [t2-directoryservices-loaded-unusual-process.yml](rules/t2-directoryservices-loaded-unusual-process.yml) | 2 | OTRF Security-Datasets |
+| [t2-ldap-connection-unusual-process.yml](rules/t2-ldap-connection-unusual-process.yml) | 2 | EVTX-ATTACK-SAMPLES, OTRF Security-Datasets |
