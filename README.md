@@ -35,6 +35,7 @@ Rules are written once in Sigma and work in any SIEM after conversion.
 ```
 01-discovery/        9 attacker questions, plus evasion and deception
 telemetry/           what to collect for each tier, and the gaps
+tests/               rules run against public attack recordings, with results
 templates/           page and rule templates
 tools/               rule checks used by CI
 ```
@@ -56,10 +57,15 @@ Later phases (credential access, privilege escalation, lateral movement, persist
 | Q09 | [What is shared?](01-discovery/q09-what-is-shared/) | ✔ |  | ✔ |
 | | [Evasion](01-discovery/evasion/) and [deception](01-discovery/deception/) | ✔ | ✔ | |
 
-## Status
+## Tested against public attack data
 
-All rules are **experimental**: written and checked, not yet tested against recorded attack data.
-Each rule will be marked tested once it fires on public attack datasets (for example OTRF Security-Datasets and EVTX-ATTACK-SAMPLES) and its noise is measured.
+I ran every rule against about 53,000 events of recorded attacks (EVTX-ATTACK-SAMPLES and OTRF Security-Datasets).
+
+- **9 rules fired on the real attacks** and are marked `test`.
+- **The tests found gaps**, so I added 4 rules (DC-side 4661, samr and svcctl pipes, LDAP from unusual processes) and fixed one noisy rule.
+- **28 rules have no public recording yet** and stay `experimental`.
+
+Full results, and how to run the test yourself: [tests/](tests/)
 
 ## Using a rule
 
