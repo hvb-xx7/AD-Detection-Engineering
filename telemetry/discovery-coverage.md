@@ -1,21 +1,20 @@
 # Discovery coverage
 
-Which data source answers which question. ✔ = a rule in this repo uses it. ○ = useful for hunting, no rule yet.
+Which data source each question uses. Every ✔ is a tested rule in this repo.
 
-| Question | 4688 / Sysmon 1 | 4104 | 4799 | 4661 (DC) | 5145 | 4662 decoys | Sysmon 3/7/11/22 | LDAP Event 30 | DC 1644 | Identity sensor |
-| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
-| Q01 Where am I? | ✔ | ○ | | | | | ✔ (22) | | | DNS recon |
-| Q02 Who are the admins? | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | | ✔ | ○ | LDAP / SAMR recon |
-| Q03 Where are admins logged in? | ✔ | ✔ | | | ✔ | | ○ (3) | | | SMB session recon |
-| Q04 Which accounts are weak? | ✔ | ✔ | | | | ✔ | | ✔ | ✔ | LDAP recon |
-| Q05 What can I control? | ✔ | ✔ | | | | ✔ | ✔ (11) | ○ | ○ | LDAP recon |
-| Q06 Which machines matter? | | ✔ | | | | ✔ | | ○ | ✔ | LDAP recon |
-| Q07 Which certificates can I abuse? | ✔ | ○ | | | | | | ○ | ✔ | Partial |
-| Q08 Where can I go next? | ✔ | ✔ | | | | | | ○ | ✔ | LDAP recon |
-| Q09 What is shared? | ✔ | ✔ | | | ○ | | | | | SMB recon |
+| Question | 4688 / Sysmon 1 | 4104 | 4799 | 4661 (DC) | 5145 | 4662 decoys | Sysmon 3 / 7 / 22 |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| Q01 Where am I? | ✔ | | | | | | ✔ (22) |
+| Q02 Who are the admins? | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | |
+| Q03 Where are admins logged in? | | | | | ✔ | | |
+| Q04 Which accounts are weak? | ✔ | ✔ | | | | ✔ | |
+| Q05 What can I control? | ✔ | | | | | ✔ | ✔ (7) |
+| Q06 Which machines matter? | | ✔ | | | | ✔ | |
+| Q07 Where can I go next? | ✔ | ✔ | | | | | |
+| Q08 What is shared? | ✔ | ✔ | | | | | |
+| Evasion | | | | | | | ✔ (3, 7) |
 
 ## Reading this table
 
-- A column full of ✔ that you do not collect is your biggest gap. Fix that first.
-- DC-side Tier 1 sources (4661, 5145 on the DC, 4662 decoys) are the only native logs that see tools run from Linux or unmanaged machines.
-- DC 1644 is the only Tier 2 source that sees every LDAP query, from anywhere.
+- A column you do not collect is your biggest gap. Fix that first.
+- The DC and target logs (4661, 4662, 5145) are the ones that still work when the attacker uses a machine you do not monitor.
