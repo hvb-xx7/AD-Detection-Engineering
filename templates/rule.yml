@@ -1,0 +1,23 @@
+title: Short Name Of What Is Detected
+id: generate-a-new-uuid
+status: experimental
+description: |
+  Tier N. What happens and why it matters, in one or two lines.
+  Data: the event and the setting it needs.
+references:
+  - https://attack.mitre.org/techniques/TXXXX/
+author: Hichem Belguendouz
+date: YYYY-MM-DD
+tags:
+  - attack.discovery
+  - attack.tXXXX
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection:
+    Field: value
+  condition: selection
+falsepositives:
+  - Who does this legitimately
+level: low
