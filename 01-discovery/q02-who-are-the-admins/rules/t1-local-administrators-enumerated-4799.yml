@@ -19,11 +19,17 @@ detection:
   selection:
     EventID: 4799
     TargetSid: 'S-1-5-32-544'
-  filter_main_vss:
-    CallerProcessName|endswith: '\VSSVC.exe'
+  filter_main_windows:
+    CallerProcessName|endswith:
+      - '\VSSVC.exe'
+      - '\consent.exe'
+      - '\svchost.exe'
+      - '\SearchIndexer.exe'
+      - '\esentutl.exe'
+      - '\ntdsutil.exe'
   filter_optional_azure_agent:
     CallerProcessName|contains: '\WindowsAzure\'
   condition: selection and not 1 of filter_*
 falsepositives:
-  - Backup, inventory and management agents. The Azure guest agent (WaAppAgent.exe) did this in the OTRF test data. Baseline CallerProcessName for 7 days and add them as filters.
+  - Backup, inventory and management agents. In the public test data the noise came from consent.exe (UAC), svchost.exe, SearchIndexer.exe, esentutl.exe, ntdsutil.exe and the Azure guest agent, all filtered. CallerProcessName "-" means the query came over the network, keep it. Baseline CallerProcessName for 7 days and add them as filters.
 level: low

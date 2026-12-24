@@ -61,9 +61,9 @@ Limit who can query SAM remotely with the GPO "Network access: Restrict clients 
 
 | Rule | Tier | Status |
 | --- | --- | --- |
-| t1-net-privileged-group-enumeration.yml | 1 | Tested ([results](../../tests/)) |
-| t1-powershell-privileged-group-enumeration.yml | 1 | Experimental |
-| t1-local-administrators-enumerated-4799.yml | 1 | Tested ([results](../../tests/)) |
-| t1-sam-privileged-group-lookup-4661.yml | 1 | Tested ([results](../../tests/)) |
-| t1-samr-pipe-access-5145.yml | 1 | Tested ([results](../../tests/)) |
-| t2-ldap-privileged-query-client.yml | 2 | Experimental |
+| t1-net-privileged-group-enumeration.yml | 1 | Tested |
+| t1-powershell-privileged-group-enumeration.yml | 1 | Tested |
+| t1-local-administrators-enumerated-4799.yml | 1 | Tested |
+| t1-sam-privileged-group-lookup-4661.yml | 1 | Tested |
+| t1-samr-pipe-access-5145.yml | 1 | Tested |
+| t2-ldap-privileged-query-client.yml | 2 | Checked |

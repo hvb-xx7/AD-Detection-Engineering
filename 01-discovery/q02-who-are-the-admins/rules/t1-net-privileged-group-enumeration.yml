@@ -30,7 +30,12 @@ detection:
       - 'Enterprise'
       - 'Schema'
       - 'Operators'
-  condition: all of selection_*
+  filter_main_changes:
+    CommandLine|contains:
+      - ' /add'
+      - ' /del'
+  condition: all of selection_* and not 1 of filter_*
 falsepositives:
   - Admin scripts and helpdesk checks
+  - Adding or removing members is filtered out, that is account change, not discovery
 level: medium
