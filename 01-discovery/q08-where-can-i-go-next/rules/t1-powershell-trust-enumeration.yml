@@ -1,0 +1,33 @@
+title: Domain And Forest Trust Enumeration In PowerShell
+id: 79b9ea33-2555-46b2-aeb6-d8e88ab440cf
+status: experimental
+description: |
+  Tier 1. PowerView, AD module and .NET calls that map domain and forest trusts.
+  Data: Event 4104 (script block logging).
+references:
+  - https://attack.mitre.org/techniques/T1482/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+  - attack.t1482
+logsource:
+  category: ps_script
+  product: windows
+  definition: 'Requirements: PowerShell script block logging enabled'
+detection:
+  selection:
+    ScriptBlockText|contains:
+      - 'Get-DomainTrust'
+      - 'Get-NetDomainTrust'
+      - 'Get-ForestTrust'
+      - 'Get-NetForestTrust'
+      - 'Get-DomainTrustMapping'
+      - 'Get-NetForestDomain'
+      - 'Get-ForestDomain'
+      - 'GetAllTrustRelationships'
+      - 'Get-ADTrust'
+  condition: selection
+falsepositives:
+  - Admin scripts using Get-ADTrust
+level: medium
