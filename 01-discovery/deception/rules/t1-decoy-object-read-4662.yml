@@ -1,0 +1,28 @@
+title: Decoy AD Object Was Read
+id: f4089536-3d40-4c28-bc1d-ba85bdd5a236
+status: experimental
+description: |
+  Tier 1. Someone read the properties of a decoy account, computer or group that no real person or system uses.
+  Works against every tool and every protocol (LDAP, ADWS, Linux tools), because the read happens on the DC.
+  Data: Event 4662, needs "Audit Directory Service Access" and a SACL (Everyone, Read all properties) on each decoy.
+  Replace the GUID below with the objectGUID of your decoys.
+references:
+  - https://attack.mitre.org/techniques/T1087/002/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+  - attack.t1087.002
+  - attack.t1069.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4662
+    ObjectName|contains:
+      - '00000000-0000-0000-0000-000000000000'
+  condition: selection
+falsepositives:
+  - Your own AD audit or backup tools reading every object. Add their accounts as filters.
+level: high
