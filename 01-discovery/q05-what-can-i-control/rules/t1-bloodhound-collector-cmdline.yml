@@ -1,6 +1,6 @@
 title: BloodHound Collector Command Line
 id: f70e8a0b-5859-4f1e-b62f-3a43f5755b26
-status: experimental
+status: test
 description: |
   Tier 1. SharpHound or Invoke-BloodHound started with its collection options. BloodHound maps who can control what in the domain.
   Data: Event 4688 with command line, or Sysmon Event 1.

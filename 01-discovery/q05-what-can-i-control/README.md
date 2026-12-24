@@ -53,6 +53,6 @@ AD permission audits, backup of AD, identity management tools.
 
 | Rule | Tier | Status |
 | --- | --- | --- |
-| t1-powershell-acl-gpo-enumeration.yml | 1 | Experimental |
-| t1-bloodhound-collector-cmdline.yml | 1 | Experimental |
-| t2-bloodhound-output-file.yml | 2 | Experimental |
+| t1-powershell-acl-gpo-enumeration.yml | 1 | Checked |
+| t1-bloodhound-collector-cmdline.yml | 1 | Tested |
+| t2-bloodhound-output-file.yml | 2 | Checked |
