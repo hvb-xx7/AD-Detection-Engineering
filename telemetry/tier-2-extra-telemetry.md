@@ -39,7 +39,9 @@ HKLM\SYSTEM\CurrentControlSet\Services\NTDS\Parameters
 
 Lower thresholds log more searches. Start high, measure the volume, then lower.
 
-Important: the DC rewrites matching-rule OIDs. A filter sent as `userAccountControl:1.2.840.113556.1.4.803:=4194304` appears in 1644 as `userAccountControl&4194304`. A rule written for client logs will miss it on the DC. The rules in this repo use the right form for each source.
+Important: the DC rewrites matching-rule OIDs. A filter sent as `userAccountControl:1.2.840.113556.1.4.803:=4194304` appears in 1644 as `userAccountControl & 4194304`, and the spaces are not always the same. A rule written for client logs will miss it on the DC. The 1644 rules in this repo use a regex that accepts any spacing.
+
+Queries that come through AD Web Services show the client as `::1` (localhost) in 1644. The query and the user are still there, only the source IP is lost.
 
 ## What Tier 2 still cannot see
 
