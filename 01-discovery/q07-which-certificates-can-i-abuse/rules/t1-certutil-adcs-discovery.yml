@@ -1,0 +1,30 @@
+title: Certificate Template And CA Discovery With Certutil
+id: 2abf860f-9663-4a28-9a8f-9b3ca9bad24e
+status: experimental
+description: |
+  Tier 1. certutil.exe, a signed Windows binary, used to list certificate authorities and templates. No tool needs to be dropped.
+  Data: Event 4688 with command line, or Sysmon Event 1.
+references:
+  - https://attack.mitre.org/techniques/T1649/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith: '\certutil.exe'
+    - OriginalFileName: 'CertUtil.exe'
+  selection_cmd:
+    CommandLine|contains:
+      - '-template'
+      - '-catemplates'
+      - '-TCAInfo'
+      - '-ADCA'
+      - '-ADTemplate'
+  condition: all of selection_*
+falsepositives:
+  - PKI admins checking templates
+level: medium

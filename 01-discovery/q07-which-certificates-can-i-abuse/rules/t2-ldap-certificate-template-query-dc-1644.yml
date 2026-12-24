@@ -1,0 +1,27 @@
+title: LDAP Search Of Certificate Templates Seen On The DC
+id: 3c339478-64f4-4ae1-bb3f-5fe1e280d365
+status: experimental
+description: |
+  Tier 2. Searches for certificate templates and enrollment services. Catches Certipy and other tools run from Linux.
+  Windows auto-enrollment also reads templates, so baseline the client IPs first.
+  Data: Directory Service Event 1644 with Field Engineering logging and low thresholds.
+references:
+  - https://attack.mitre.org/techniques/T1649/
+author: Hichem Belguendouz
+date: 2026-12-24
+tags:
+  - attack.discovery
+logsource:
+  product: windows
+  service: ldap
+  definition: 'Requirements: Directory Service log, Event 1644, "15 Field Engineering" set to 5 on domain controllers'
+detection:
+  selection:
+    EventID: 1644
+    SearchFilter|contains:
+      - 'pKICertificateTemplate'
+      - 'pKIEnrollmentService'
+  condition: selection
+falsepositives:
+  - Certificate auto-enrollment on every domain machine. Use as a hunt and look for rare client IPs.
+level: low
