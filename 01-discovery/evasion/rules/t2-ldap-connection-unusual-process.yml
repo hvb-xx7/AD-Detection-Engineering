@@ -30,6 +30,15 @@ detection:
       - '\mmc.exe'
       - '\dsac.exe'
       - '\ServerManager.exe'
+      - '\Microsoft.ActiveDirectory.WebServices.exe'
+      - '\Microsoft.IdentityServer.ServiceHost.exe'
+      - '\dfsrs.exe'
+      - '\dsregcmd.exe'
+      - '\taskhostw.exe'
+      - '\backgroundTaskHost.exe'
+      - '\ntdsutil.exe'
+  filter_optional_iis:
+    Image|endswith: '\w3wp.exe'
   filter_main_program_files:
     Image|startswith:
       - 'C:\Program Files\'
@@ -37,4 +46,5 @@ detection:
   condition: selection and not 1 of filter_*
 falsepositives:
   - Admin PowerShell sessions and in-house tools. PowerShell is kept on purpose because attackers use it.
+  - The filtered Windows processes (ADWS, DFSR, ADFS, dsregcmd, task hosts, IIS) were the noise in the public test data.
 level: low

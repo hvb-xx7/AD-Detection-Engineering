@@ -22,9 +22,9 @@ A careful attacker knows the common rules and works around them. These rules wat
 
 | Rule | Tier | Status |
 | --- | --- | --- |
-| t1-powershell-downgrade-v2.yml | 1 | Experimental |
-| t1-powershell-version2-cmdline.yml | 1 | Experimental |
-| t2-renamed-recon-lolbin.yml | 2 | Experimental |
-| t2-adws-connection-unusual-process.yml | 2 | Experimental |
-| t2-directoryservices-loaded-unusual-process.yml | 2 | Tested ([results](../../tests/)) |
-| t2-ldap-connection-unusual-process.yml | 2 | Tested ([results](../../tests/)) |
+| t1-powershell-downgrade-v2.yml | 1 | Tested |
+| t1-powershell-version2-cmdline.yml | 1 | Checked |
+| t2-renamed-recon-lolbin.yml | 2 | Checked |
+| t2-adws-connection-unusual-process.yml | 2 | Checked |
+| t2-directoryservices-loaded-unusual-process.yml | 2 | Tested |
+| t2-ldap-connection-unusual-process.yml | 2 | Tested |

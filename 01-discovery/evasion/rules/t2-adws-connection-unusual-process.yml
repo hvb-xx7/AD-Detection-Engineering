@@ -27,6 +27,7 @@ detection:
       - '\dsac.exe'
       - '\ServerManager.exe'
       - '\Microsoft.ActiveDirectory.WebServices.exe'
+      - '\WmiPrvSE.exe'
   condition: selection and not 1 of filter_*
 falsepositives:
   - Identity management products. Baseline for 7 days.

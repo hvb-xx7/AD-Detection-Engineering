@@ -1,6 +1,6 @@
 title: PowerShell Version 2 Engine Started
 id: 1acbac00-d25e-464f-8360-e9e827460e6c
-status: experimental
+status: test
 description: |
   Tier 1. PowerShell 2.0 has no script block logging and no AMSI, so attackers start it to make every 4104 rule blind.
   Data: Windows PowerShell classic log, Event 400.

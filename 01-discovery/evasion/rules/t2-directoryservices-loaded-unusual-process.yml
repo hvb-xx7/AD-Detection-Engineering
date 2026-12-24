@@ -30,7 +30,11 @@ detection:
       - '\mmc.exe'
       - '\dsac.exe'
       - '\ServerManager.exe'
+      - '\WmiPrvSE.exe'
+      - '\wsmprovhost.exe'
+      - '\mscorsvw.exe'
   condition: selection and not 1 of filter_*
 falsepositives:
   - In-house .NET tools that query AD
+  - WmiPrvSE, wsmprovhost (PowerShell remoting host) and mscorsvw (.NET compiler) were the noise in the public test data and are filtered
 level: low
