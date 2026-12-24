@@ -30,7 +30,7 @@ Never put a decoy in a real privileged group, and never give it real rights. It 
 
 | Rule | Tier | Status |
 | --- | --- | --- |
-| [t1-decoy-object-read-4662.yml](rules/t1-decoy-object-read-4662.yml) | 1 | Experimental |
+| [t1-decoy-object-read-4662.yml](rules/t1-decoy-object-read-4662.yml) | 1 | Tested |
 
 ## Noise
 

@@ -1,6 +1,6 @@
 title: Decoy AD Object Was Read
 id: f4089536-3d40-4c28-bc1d-ba85bdd5a236
-status: experimental
+status: test
 description: |
   Tier 1. Someone read the properties of a decoy account, computer or group that no real person or system uses.
   Works against every tool and every protocol (LDAP, ADWS, Linux tools), because the read happens on the DC.
