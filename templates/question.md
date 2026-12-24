@@ -8,29 +8,25 @@ One line: what the attacker learns.
 
 ## How they ask
 
-| Method | Example | Network |
-| --- | --- | --- |
+| Method | Example |
+| --- | --- |
 
-## Normal activity that looks the same
-
-## Detection by tier
+## Detection
 
 **Tier 1**
 
 **Tier 2**
 
-**Tier 3**
+## Normal activity that looks the same
 
 ## Bypasses
 
-| Bypass | Still caught by |
+| Bypass | Status |
 | --- | --- |
-
-## Hardening
 
 ## Triage
 
 ## Rules
 
-| Rule | Tier | Status |
+| Rule | Tier | Fired on |
 | --- | --- | --- |
