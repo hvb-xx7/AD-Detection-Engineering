@@ -57,7 +57,7 @@ Newer Windows versions restrict NetSessionEnum for normal users. Test it on your
 
 | Rule | Tier | Status |
 | --- | --- | --- |
-| t1-session-enumeration-named-pipes-5145.yml | 1 | Tested ([results](../../tests/)) |
-| t1-local-admin-check-svcctl-5145.yml | 1 | Tested ([results](../../tests/)) |
-| t1-lolbin-session-query.yml | 1 | Experimental |
-| t1-powershell-user-hunting.yml | 1 | Experimental |
+| t1-session-enumeration-named-pipes-5145.yml | 1 | Tested |
+| t1-local-admin-check-svcctl-5145.yml | 1 | Tested |
+| t1-lolbin-session-query.yml | 1 | Checked |
+| t1-powershell-user-hunting.yml | 1 | Checked |
