@@ -1,6 +1,6 @@
 # Q06 Which machines matter?
 
-The attacker looks for machines with special power: unconstrained or constrained delegation, readable LAPS passwords, gMSA passwords, SQL servers.
+The attacker looks for machines with special power: delegation, readable LAPS and gMSA passwords, SQL servers.
 
 **ATT&CK:** T1018 Remote System Discovery, T1087.002 Domain Account
 
@@ -10,41 +10,32 @@ A machine with unconstrained delegation keeps the tickets of everyone who connec
 
 ## How they ask
 
-| Method | Example | Network |
-| --- | --- | --- |
-| PowerView | `Get-DomainComputer -Unconstrained`, `Get-DomainComputer -TrustedToAuth` | LDAP |
-| AD module | `Get-ADComputer -Filter {TrustedForDelegation -eq $true}` | AD Web Services |
-| PowerUpSQL | `Get-SQLInstanceDomain` | LDAP (MSSQLSvc SPNs) |
-| From Linux | impacket findDelegation.py | LDAP |
+| Method | Example |
+| --- | --- |
+| PowerView | `Get-DomainComputer -Unconstrained`, `Get-DomainComputer -TrustedToAuth` |
+| AD module with raw filter | `Get-ADObject -LDAPFilter '(UserAccountControl:1.2.840.113556.1.4.803:=524288)'` |
+| PowerUpSQL | `Get-SQLInstanceDomain` |
 
-LDAP filters behind these: `userAccountControl:1.2.840.113556.1.4.803:=524288` (unconstrained), `:=16777216` (protocol transition), `msDS-AllowedToDelegateTo=*`.
+## Detection
+
+**Tier 1**
+- Delegation, LAPS, gMSA and SQL searches in PowerShell (4104), by function name or raw LDAP filter
+- Decoy computer read ([deception](../deception/))
 
 ## Normal activity that looks the same
 
-Admin scripts managing LAPS, AD health checks.
-
-## Detection by tier
-
-**Tier 1**
-- [t1-powershell-delegation-laps-gmsa-enumeration.yml](rules/t1-powershell-delegation-laps-gmsa-enumeration.yml): delegation, LAPS, gMSA and SQL searches in 4104
-- Decoy computer with delegation read ([deception](../deception/))
-
-**Tier 2**
-- [t2-ldap-delegation-filter-dc-1644.yml](rules/t2-ldap-delegation-filter-dc-1644.yml): delegation and SQL filters seen on the DC
-
-**Tier 3**
-- Identity sensor LDAP reconnaissance alerts
+Admin scripts that manage LAPS or delegation.
 
 ## Bypasses
 
-| Bypass | Still caught by |
+| Bypass | Status |
 | --- | --- |
-| Pull all computers and filter offline | No filter to match. Decoys still fire, and 1644 shows one large search. |
-| Run from Linux | DC 1644, decoys |
+| Run from Linux or a machine you do not monitor | Decoys only |
+| Pull all computers and filter offline | Decoys only |
 
 ## Hardening
 
-Remove unconstrained delegation outside DCs. Review who can read LAPS passwords and gMSA passwords.
+Remove unconstrained delegation outside DCs. Review who can read LAPS and gMSA passwords.
 
 ## Triage
 
@@ -53,7 +44,6 @@ Remove unconstrained delegation outside DCs. Review who can read LAPS passwords 
 
 ## Rules
 
-| Rule | Tier | Status |
+| Rule | Tier | Fired on |
 | --- | --- | --- |
-| t1-powershell-delegation-laps-gmsa-enumeration.yml | 1 | Tested |
-| t2-ldap-delegation-filter-dc-1644.yml | 2 | Checked |
+| [t1-powershell-delegation-laps-gmsa-enumeration.yml](rules/t1-powershell-delegation-laps-gmsa-enumeration.yml) | 1 | SigmaHQ regression data |
