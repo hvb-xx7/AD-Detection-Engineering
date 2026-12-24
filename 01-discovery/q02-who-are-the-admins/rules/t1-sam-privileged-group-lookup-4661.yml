@@ -3,7 +3,7 @@ id: 6cf0f078-3450-4192-af6c-c61a3df72d9b
 status: test
 description: |
   Tier 1. A user opened a privileged group (Domain Admins, Schema Admins, Enterprise Admins) through the SAM interface on a DC.
-  This is what net group "Domain Admins" /domain looks like on the DC side, from any client, Linux tools included.
+  This is what net group "Domain Admins" /domain looks like on the DC side. It is logged on the DC, so it does not depend on the client.
   Data: Event 4661 on domain controllers with Object Server "Security Account Manager". Check that your DC audit policy produces it.
 references:
   - https://attack.mitre.org/techniques/T1069/002/
