@@ -7,7 +7,6 @@ description: |
   Data: Sysmon Event 7 (image load).
 references:
   - https://attack.mitre.org/techniques/T1620/
-author: Hichem Belguendouz
 date: 2026-12-24
 tags:
   - attack.defense-evasion
