@@ -6,6 +6,18 @@ The repo is for SOC analysts and detection engineers, and also for people who ar
 
 I built this while preparing CRTP and CRTE. Every time I learned an attack, I asked the same thing from the other side: what would my SOC actually see?
 
+## How it works with Close the Path
+
+[Close the Path](https://github.com/hvb-xx7/active-directory-close-the-path) removes the weakness. This repo looks at what remains: what the attacker does, and which logs show it.
+
+| Close the Path | This repo |
+| --- | --- |
+| Which weakness opens a path? | What does the attacker do on it? |
+| How do we close it? | Which log shows it? |
+| Who decides the change? | What does the rule miss? |
+
+Close the path first. Detect what you cannot close.
+
 ## The approach
 
 **1. Detect the question, not the tool.**
@@ -32,7 +44,7 @@ Every rule here was run against public recordings of real attacks, and every mat
 
 ```
 START-HERE.md        the words and ideas used in this repo, for beginners
-01-discovery/        10 attacker questions (Q00 to Q08), plus evasion and deception
+01-discovery/        9 attacker questions (Q00 to Q08), plus evasion and deception
 telemetry/           which logs to turn on, why, and how to check them
 tools/               the check that validates every rule
 ```
